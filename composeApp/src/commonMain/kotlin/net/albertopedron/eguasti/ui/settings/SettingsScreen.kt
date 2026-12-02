@@ -15,7 +15,6 @@ import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -128,7 +127,6 @@ private fun TrackOutagesInfoDialog(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     onBackClick: () -> Unit,
@@ -164,12 +162,12 @@ fun SettingsScreen(
         ) {
             ListItem(
                 leadingContent = { ListIcon { Icon(painterResource(Res.drawable.ic_github), null) } },
-                headlineContent = { Text(stringResource(Res.string.about_repository_title)) },
+                content = { Text(stringResource(Res.string.about_repository_title)) },
                 modifier = Modifier.clickable { openRepository() }
             )
             ListItem(
                 leadingContent = { ListIcon { Icon(Icons.Rounded.Favorite, null) } },
-                headlineContent = { Text(stringResource(Res.string.about_leave_feedback_title)) },
+                content = { Text(stringResource(Res.string.about_leave_feedback_title)) },
                 modifier = Modifier.clickable { openAppStoreForReview() }
             )
 
@@ -192,7 +190,7 @@ fun SettingsScreen(
             HorizontalDivider(color = Color.LightGray)
             ListItem(
                 leadingContent = {},
-                headlineContent = {
+                content = {
                     Text(
                         stringResource(Res.string.about_category_info),
                         style = MaterialTheme.typography.titleSmall.copy(
@@ -203,12 +201,12 @@ fun SettingsScreen(
             )
             ListItem(
                 leadingContent = {},
-                headlineContent = { Text(stringResource(Res.string.about_version)) },
+                content = { Text(stringResource(Res.string.about_version)) },
                 supportingContent = { Text(appVersion) }
             )
             ListItem(
                 leadingContent = { },
-                headlineContent = { Text(stringResource(Res.string.about_last_db_update)) },
+                content = { Text(stringResource(Res.string.about_last_db_update)) },
                 supportingContent = { Text(lastDbUpdate) },
             )
         }
@@ -233,7 +231,7 @@ private fun SettingsSection(
         HorizontalDivider(color = Color.LightGray)
         ListItem(
             leadingContent = {},
-            headlineContent = {
+            content = {
                 Text(
                     stringResource(Res.string.settings_title),
                     style = MaterialTheme.typography.titleSmall.copy(
@@ -258,7 +256,7 @@ private fun MapProviderSettingsItem(
     ListItem(
         modifier = Modifier.clickable { onMapProviderClick() },
         leadingContent = { ListIcon { Icon(Icons.Rounded.Map, null) } },
-        headlineContent = { Text(stringResource(Res.string.settings_map_provider_title)) },
+        content = { Text(stringResource(Res.string.settings_map_provider_title)) },
         supportingContent = { Text(currentMapProviderName) }
     )
 }
@@ -271,7 +269,7 @@ private fun ExperimentalSettingsToggleItem(
     ListItem(
         modifier = Modifier.clickable { onCheckedChange(!checked) },
         leadingContent = { ListIcon { Icon(Icons.Rounded.Science, contentDescription = null) } },
-        headlineContent = { Text(stringResource(Res.string.settings_experimental_title)) },
+        content = { Text(stringResource(Res.string.settings_experimental_title)) },
         trailingContent = {
             Switch(
                 checked = checked,
@@ -292,7 +290,7 @@ private fun ExperimentalSettingsSection(
         HorizontalDivider(color = Color.LightGray)
         ListItem(
             leadingContent = {},
-            headlineContent = {
+            content = {
                 Text(
                     stringResource(Res.string.settings_experimental_section_title),
                     style = MaterialTheme.typography.titleSmall.copy(
@@ -304,7 +302,7 @@ private fun ExperimentalSettingsSection(
         ListItem(
             modifier = Modifier.clickable { onTrackOutagesToggle(!trackOutagesEnabled) },
             leadingContent = { ListIcon { Icon(Icons.Rounded.Notifications, contentDescription = null) } },
-            headlineContent = { Text(stringResource(Res.string.settings_track_outages_title)) },
+            content = { Text(stringResource(Res.string.settings_track_outages_title)) },
             supportingContent = { Text(stringResource(Res.string.settings_track_outages_subtitle)) },
             trailingContent = {
                 Switch(
@@ -316,7 +314,7 @@ private fun ExperimentalSettingsSection(
         ListItem(
             modifier = Modifier.clickable { onFetchUsingProtocolBuffersToggle(!fetchUsingProtocolBuffers) },
             leadingContent = { ListIcon { Icon(Icons.Rounded.Http, contentDescription = null) } },
-            headlineContent = { Text(stringResource(Res.string.settings_fetch_pbf_title)) },
+            content = { Text(stringResource(Res.string.settings_fetch_pbf_title)) },
             supportingContent = { Text(stringResource(Res.string.settings_fetch_pbf_subtitle)) },
             trailingContent = {
                 Switch(

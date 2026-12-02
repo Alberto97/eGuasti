@@ -103,7 +103,6 @@ private fun SearchScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SearchTopBar(navigateBack: () -> Unit) {
     TopAppBar(

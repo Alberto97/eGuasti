@@ -23,7 +23,11 @@ if (secretsPropertiesFile.exists()) {
 kotlin {
     android {
         namespace = "net.albertopedron.eguasti.shared"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = 1
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         androidResources.enable = true

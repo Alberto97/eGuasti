@@ -34,7 +34,7 @@ fun MapProviderSelectionDialog(
             Column {
                 availableProviders.forEach { provider ->
                     ListItem(
-                        headlineContent = {
+                        content = {
                             Text(
                                 text = provider.getValue().name,
                                 style = MaterialTheme.typography.bodyLarge

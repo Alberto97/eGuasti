@@ -21,6 +21,7 @@ android {
         applicationId = "org.alberto97.eguasti"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
+        compileSdkMinor = 1
         versionCode = libs.versions.eguasti.incremental.get().toInt()
         versionName = libs.versions.eguasti.version.get()
     }
