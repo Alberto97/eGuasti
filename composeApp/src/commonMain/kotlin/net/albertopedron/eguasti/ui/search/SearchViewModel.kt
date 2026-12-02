@@ -16,13 +16,13 @@ import kotlinx.coroutines.launch
 import net.albertopedron.eguasti.data.GeocodingRepository
 import net.albertopedron.eguasti.data.model.GeocodingLocation
 import net.albertopedron.eguasti.data.model.GeocodingSuggestion
+import kotlin.time.Duration.Companion.milliseconds
 
 class SearchViewModel(
     private val repository: GeocodingRepository = GeocodingRepository(),
 ) : ViewModel() {
 
     private val _query = MutableStateFlow("")
-    val query: StateFlow<String> = _query.asStateFlow()
 
     private val _suggestions = MutableStateFlow<List<GeocodingSuggestion>>(emptyList())
     val suggestions: StateFlow<List<GeocodingSuggestion>> = _suggestions.asStateFlow()
@@ -33,7 +33,7 @@ class SearchViewModel(
     @OptIn(FlowPreview::class)
     private val querySubscription = viewModelScope.launch {
         _query
-            .debounce(SEARCH_DEBOUNCE_MS)
+            .debounce(SEARCH_DEBOUNCE_MS.milliseconds)
             .distinctUntilChanged()
             .collectLatest { value ->
                 if (value.length < MIN_QUERY_LENGTH) {
