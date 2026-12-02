@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,39 +16,46 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SearchBar
+import androidx.compose.material3.SearchBarColors
 import androidx.compose.material3.SearchBarDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.runtime.getValue
+import androidx.compose.material3.contentColorFor
+import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import eguasti.composeapp.generated.resources.navigate_back
-import eguasti.composeapp.generated.resources.search_clear
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import eguasti.composeapp.generated.resources.Res
+import eguasti.composeapp.generated.resources.navigate_back
+import eguasti.composeapp.generated.resources.search_clear
 import eguasti.composeapp.generated.resources.search_hint
 import eguasti.composeapp.generated.resources.search_title
 import net.albertopedron.eguasti.data.model.GeocodingSuggestion
@@ -62,7 +68,6 @@ fun SearchScreen(
     onNavigateToMap: () -> Unit = {},
     onNavigateToMapAt: (latitude: Double, longitude: Double) -> Unit = { _, _ -> },
 ) {
-    val query by viewModel.query.collectAsState()
     val suggestions by viewModel.suggestions.collectAsState()
 
     LaunchedEffect(viewModel) {
@@ -72,7 +77,6 @@ fun SearchScreen(
     }
 
     SearchScreen(
-        query = query,
         onQueryChange = viewModel::onQueryChange,
         suggestions = suggestions,
         onSuggestionClick = viewModel::onSuggestionClick,
@@ -82,7 +86,6 @@ fun SearchScreen(
 
 @Composable
 private fun SearchScreen(
-    query: String,
     onQueryChange: (String) -> Unit,
     suggestions: List<GeocodingSuggestion>,
     onSuggestionClick: (GeocodingSuggestion) -> Unit,
@@ -94,7 +97,6 @@ private fun SearchScreen(
         topBar = { SearchTopBar(onNavigateToMap) },
     ) { innerPadding ->
         SearchContent(
-            query = query,
             onQueryChange = onQueryChange,
             suggestions = suggestions,
             onSuggestionClick = onSuggestionClick,
@@ -115,48 +117,50 @@ private fun SearchTopBar(navigateBack: () -> Unit) {
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SearchContent(
-    query: String,
     onQueryChange: (String) -> Unit,
     suggestions: List<GeocodingSuggestion>,
     onSuggestionClick: (GeocodingSuggestion) -> Unit,
     contentPadding: PaddingValues,
 ) {
+    val textFieldState = rememberTextFieldState()
     val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+
+    SideEffect(Unit) {
+        focusRequester.requestFocus()
+    }
+
+    SideEffect(textFieldState.text) {
+        onQueryChange(textFieldState.text.toString())
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(contentPadding)
-            .imePadding()
             .padding(horizontal = 16.dp),
     ) {
         SearchBar(
             inputField = {
                 SearchBarDefaults.InputField(
-                    query = query,
-                    onQueryChange = onQueryChange,
+                    textFieldState = textFieldState,
+                    searchBarState = rememberSearchBarState(),
                     onSearch = { suggestions.firstOrNull()?.let(onSuggestionClick) },
-                    expanded = false,
-                    onExpandedChange = {},
                     modifier = Modifier.focusRequester(focusRequester),
                     trailingIcon = {
-                        if (query.isNotEmpty()) IconButton(onClick = { onQueryChange("") }) {
-                            Icon(Icons.Default.Close, stringResource(Res.string.search_clear))
+                        if (textFieldState.text.isNotEmpty()) {
+                            IconButton(onClick = { textFieldState.clearText() }) {
+                                Icon(Icons.Default.Close, stringResource(Res.string.search_clear))
+                            }
                         }
                     },
                     placeholder = { Text(stringResource(Res.string.search_hint)) },
                 )
             },
-            expanded = false,
-            onExpandedChange = {},
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(14.dp),
-            windowInsets = WindowInsets(0, 0, 0, 0),
-            content = {},
         )
 
         if (suggestions.isNotEmpty()) {
@@ -181,6 +185,47 @@ private fun SearchContent(
             }
         }
     }
+}
+
+@Composable
+fun SearchBar(
+    inputField: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    shape: Shape = SearchBarDefaults.inputFieldShape,
+    colors: SearchBarColors = SearchBarDefaults.colors(),
+    tonalElevation: Dp = SearchBarDefaults.TonalElevation,
+    shadowElevation: Dp = SearchBarDefaults.ShadowElevation,
+) {
+    SearchBarImpl(
+        inputField = inputField,
+        modifier = modifier,
+        shape = shape,
+        containerColor = colors.containerColor,
+        contentColor = contentColorFor(colors.containerColor),
+        tonalElevation = tonalElevation,
+        shadowElevation = shadowElevation,
+    )
+}
+
+@Composable
+private fun SearchBarImpl(
+    inputField: @Composable () -> Unit,
+    modifier: Modifier,
+    shape: Shape,
+    containerColor: Color,
+    contentColor: Color,
+    tonalElevation: Dp,
+    shadowElevation: Dp,
+) {
+    Surface(
+        modifier = modifier,
+        shape = shape,
+        color = containerColor,
+        contentColor = contentColor,
+        tonalElevation = tonalElevation,
+        shadowElevation = shadowElevation,
+        content = inputField,
+    )
 }
 
 @Composable
@@ -245,7 +290,6 @@ private fun SuggestionItem(
 private fun SearchScreenPreview() {
     EGuastiTheme {
         SearchScreen(
-            query = "Roma",
             onQueryChange = {},
             suggestions = listOf(
                 GeocodingSuggestion(text = "Via Roma, Comacchio, Ferrara", key = "k1"),
