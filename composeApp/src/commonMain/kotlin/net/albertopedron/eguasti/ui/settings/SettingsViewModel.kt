@@ -22,7 +22,6 @@ import net.albertopedron.eguasti.data.MapProviders
 import net.albertopedron.eguasti.data.Persistence
 import net.albertopedron.eguasti.tools.AppStoreUtils
 import net.albertopedron.eguasti.util.AppVersionProvider
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 class SettingsViewModel(
@@ -84,7 +83,6 @@ class SettingsViewModel(
         }
     }
 
-    @OptIn(ExperimentalTime::class)
     private fun formatLastDbUpdateDate(millis: Long): String {
         if (millis == 0L) return ""
         val instant = Instant.fromEpochMilliseconds(millis)
