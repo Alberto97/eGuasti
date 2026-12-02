@@ -126,8 +126,8 @@ buildkonfig {
         val mapTilerApiKey = secretsProperties.getProperty("MAPTILER_API_KEY") ?: ""
         val protoMapsApiKey = secretsProperties.getProperty("PROTOMAPS_API_KEY") ?: ""
 
-        buildConfigField(FieldSpec.Type.STRING, "MAPTILER_API_KEY", mapTilerApiKey)
-        buildConfigField(FieldSpec.Type.STRING, "PROTOMAPS_API_KEY", protoMapsApiKey)
+        buildConfigField(FieldSpec.Type.STRING, "MAPTILER_API_KEY", mapTilerApiKey, const = true)
+        buildConfigField(FieldSpec.Type.STRING, "PROTOMAPS_API_KEY", protoMapsApiKey, const = true)
     }
 }
 
