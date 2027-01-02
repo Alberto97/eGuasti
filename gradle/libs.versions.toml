@@ -13,7 +13,7 @@ kotlin = "2.4.21"
 ksp = "2.3.16"
 kotlinx-serialization = "1.13.0"
 ktor = "3.6.3"
-ktorfit = "2.7.5"
+ktorfit = "2.7.6"
 maplibre-compose = "0.20.0"
 
 [libraries]
