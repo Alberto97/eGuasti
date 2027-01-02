@@ -60,7 +60,7 @@ sandwich-ktorfit = { module = "com.github.skydoves:sandwich-ktorfit", version = 
 maplibre-compose-runtime-vulkan-android = { group = "org.maplibre.compose", name = "maplibre-compose-runtime-vulkan-android", version.ref = "maplibre-compose" }
 maplibre-compose = { group = "org.maplibre.compose", name = "maplibre-compose", version.ref = "maplibre-compose" }
 
-kermit = { module = "co.touchlab:kermit", version = "2.2.0" }
+kermit = { module = "co.touchlab:kermit", version = "2.2.1" }
 
 
 [plugins]
