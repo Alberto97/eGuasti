@@ -14,7 +14,7 @@ ksp = "2.3.16"
 kotlinx-serialization = "1.13.0"
 ktor = "3.6.3"
 ktorfit = "2.7.6"
-maplibre-compose = "0.20.0"
+maplibre-compose = "0.21.0"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version = "1.13.0" }
